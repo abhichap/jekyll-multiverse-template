@@ -37,7 +37,7 @@
         </div>
       </section>
 
-      {%- assign preview = site.images | slice: 0, 3 %}
+      {%- assign preview = site.images | sort: 'order', 'last' | slice: 0, 3 %}
       {%- if preview.size > 0 %}
       <section class="home-section">
         <div class="home-section-head">
@@ -49,7 +49,7 @@
           {%- assign slug = image.path | split: '/' | last | split: '.' | first %}
           <li>
             <a href="{{ '/gallery/' | relative_url }}">
-              <img src="{{ site.baseurl }}/assets/images/thumbs/{{ slug }}.jpg" alt="{{ image.title | escape }}" loading="lazy" />
+              <img src="{{ site.baseurl }}/assets/images/thumbs/{{ slug }}.{{ image.ext | default: 'jpg' }}" alt="{{ image.title | escape }}" loading="lazy" />
               <span>{{ image.title }}</span>
             </a>
           </li>
