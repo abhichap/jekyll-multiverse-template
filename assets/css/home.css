@@ -32,6 +32,11 @@ body.home h2 {
   margin: 0;
 }
 
+/* The gallery theme pads every list item; undo that here. */
+body.home ul li {
+  padding-left: 0;
+}
+
 /* Top bar */
 .home-nav {
   display: flex;
@@ -144,7 +149,7 @@ body.home h2 {
   border-top: 1px solid var(--border);
 }
 
-.home-section h2 {
+body.home .home-section h2 {
   margin-bottom: 1.5rem;
   font-size: 0.85rem;
   letter-spacing: 0.25em;
@@ -169,6 +174,10 @@ body.home h2 {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+}
+
+.home-section-head h2 {
+  margin-bottom: 1.5rem;
 }
 
 .home-section-head a {
