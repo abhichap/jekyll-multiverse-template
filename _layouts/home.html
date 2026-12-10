@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+
+  {%- include head.html -%}
+  <link rel="stylesheet" href="{{ 'assets/css/home.css' | relative_url }}">
+
+  <body class="home">
+
+    <nav class="home-nav">
+      <a class="home-brand" href="{{ '/' | relative_url }}">{{ site.author | escape }}</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="{{ '/gallery/' | relative_url }}">Gallery</a></li>
+        {%- if site.social.github %}
+        <li><a href="https://github.com/{{ site.social.github | cgi_escape | escape }}">GitHub</a></li>
+        {%- endif %}
+      </ul>
+    </nav>
+
+    <header class="home-hero">
+      <p class="home-eyebrow">{{ page.greeting | default: "Hi, I'm" }}</p>
+      <h1>{{ site.author | escape }}</h1>
+      {%- if page.tagline %}
+      <p class="home-tagline">{{ page.tagline }}</p>
+      {%- endif %}
+      <ul class="home-actions">
+        <li><a class="home-button primary" href="{{ '/gallery/' | relative_url }}">View the gallery</a></li>
+        <li><a class="home-button" href="#about">About me</a></li>
+      </ul>
+    </header>
+
+    <main>
+      <section id="about" class="home-section">
+        <h2>About</h2>
+        <div class="home-prose">
+          {{ content }}
+        </div>
+      </section>
+
+      {%- assign preview = site.images | slice: 0, 3 %}
+      {%- if preview.size > 0 %}
+      <section class="home-section">
+        <div class="home-section-head">
+          <h2>From the gallery</h2>
+          <a href="{{ '/gallery/' | relative_url }}">See all &rarr;</a>
+        </div>
+        <ul class="home-thumbs">
+          {%- for image in preview %}
+          {%- assign slug = image.path | split: '/' | last | split: '.' | first %}
+          <li>
+            <a href="{{ '/gallery/' | relative_url }}">
+              <img src="{{ site.baseurl }}/assets/images/thumbs/{{ slug }}.jpg" alt="{{ image.title | escape }}" loading="lazy" />
+              <span>{{ image.title }}</span>
+            </a>
+          </li>
+          {%- endfor %}
+        </ul>
+      </section>
+      {%- endif %}
+    </main>
+
+    <footer class="home-footer">
+      <p>&copy; {{ site.time | date: "%Y" }} {{ site.author | escape }}. Gallery design: <a href="http://html5up.net">HTML5 UP</a>.</p>
+    </footer>
+
+  </body>
+
+</html>
