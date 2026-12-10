@@ -49,7 +49,7 @@
           {%- assign slug = image.path | split: '/' | last | split: '.' | first %}
           <li>
             <a href="{{ '/gallery/' | relative_url }}">
-              <img src="{{ site.baseurl }}/assets/images/thumbs/{{ slug }}.{{ image.ext | default: 'jpg' }}" alt="{{ image.title | escape }}" loading="lazy" />
+              <img src="{{ site.baseurl }}/assets/images/thumbs/{{ slug }}.{{ image.format | default: 'jpg' }}" alt="{{ image.title | escape }}" loading="lazy" />
               <span>{{ image.title }}</span>
             </a>
           </li>
